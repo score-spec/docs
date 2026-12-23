@@ -41,7 +41,7 @@ Skip `class` and it defaults to `default`. A plain `postgres` resource named `db
 | `route`        | (any) | `host`, `path`, `port` | (none)                                                                                               | Provisions an HTTPRoute on a shared Nginx instance.                                     |
 | `s3`           | (any) | (none)                 | `access_key_id`, `aws_access_key_id`, `aws_secret_key`, `bucket`, `endpoint`, `region`, `secret_key` | Provisions a dedicated S3 bucket with AWS-style credentials on a shared MinIO instance. |
 | `service-port` | (any) | `port`, `workload`     | `hostname`, `port`                                                                                   | Outputs a hostname and port for connecting to another workload.                         |
-| `volume`       | (any) | (none)                 | `source`                                                                                             | Creates a persistent volume that can be mounted on a workload.                          |
+| `volume`       | (any) | (none)                 | `source`                                                                                             | Creates an emptyDir volume that can be mounted on a workload.                           |
 
 The full list of these `score-compose` provisioners and their source code can be found [here](https://docs.score.dev/examples/resource-provisioners?source=default&implementation=score-k8s).
 

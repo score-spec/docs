@@ -36,7 +36,7 @@ The Score file example illustrated uses three resource types: `dns`, `route` and
 | route         | (any) | host, path, port |                                | Provisions an Ingress route on  |
 |               |       |                  |                                | a shared Nginx instance         |
 +---------------+-------+------------------+--------------------------------+---------------------------------+
-| volume        | (any) |                  | source                         | Creates a persistent volume     |
+| volume        | (any) |                  | source                         | Creates an emptyDir volume      |
 |               |       |                  |                                | that can be mounted on a        |
 |               |       |                  |                                | workload                        |
 +---------------+-------+------------------+--------------------------------+---------------------------------+
