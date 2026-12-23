@@ -171,7 +171,7 @@ score-compose generate --output your_output_file.yaml
 
 ### `--override-property`
 
-Specifies an optional set of `path=key` overrides to set or remove.
+Specifies an optional set of `path=value` overrides to set or remove.
 
 ```bash
 score-compose generate --override-property path1=value1

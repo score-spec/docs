@@ -171,7 +171,7 @@ score-k8s generate --output your_output_file.yaml
 
 ### `--override-property`
 
-Specifies an optional set of `path=key` overrides to set or remove.
+Specifies an optional set of `path=value` overrides to set or remove.
 
 ```bash
 score-k8s generate --override-property path1=value1

@@ -16,13 +16,15 @@ In this way, you can extend the behavior of the `score-k8s` implementation.
 
 Each template file is evaluated as a Golang text/template and should output a yaml/json encoded array of patches. Each patch is an object with required `op` (`set` or `delete`), `path` (a dot-separated json path, use backslash to escape), a `value` if the `op` is `set`, and an optional `description` for showing in the logs.
 
+A path starts with the index of a manifest in the generated list. The index depends on the workload, so a template should find it by `kind`, as in the [example](#example).
+
 Example of paths:
 
 ```yaml
-services.some\.thing     # patches the some.thing service
-services.foo.ports.0     # modifies the first item in the ports array
-services.foo.ports.-1    # adds to the end of the ports array
-something.:0000.xyz      # patches the xyz item in the "0000" item of something (: escapes a numeric index)
+0.metadata.annotations.some\.thing        # patches the some.thing annotation of the first manifest
+0.spec.template.spec.containers.0.image   # patches the image of the first container, when manifest 0 is a Deployment
+0.spec.template.spec.containers.-1        # adds a container, when manifest 0 is a Deployment
+0.metadata.labels.:0000                   # patches the "0000" label (: escapes a numeric key)
 ```
 
 ## Template inputs
