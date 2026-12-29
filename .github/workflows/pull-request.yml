@@ -23,7 +23,7 @@ jobs:
       - run: yarn install
       - run: yarn run hugo
       - run: yarn run dprint check
-      - uses: score-spec/setup-score@637ec8ae7099066ec4e69b91df618a7a23997451 # v3.2.7
+      - uses: score-spec/setup-score@5fe189d5b1bcb5f9efd9fb35a0e99e479c0a810c # v3.2.8
         with:
           file: score-compose
           token: ${{ secrets.GITHUB_TOKEN }}
